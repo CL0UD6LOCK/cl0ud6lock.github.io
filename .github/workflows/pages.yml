@@ -1,0 +1,34 @@
+name: Publish Hugo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Build with Hugo
+        run: |
+          curl -fsSL --retry 3 https://github.com/gohugoio/hugo/releases/download/v0.174.0/hugo_0.174.0_linux-amd64.tar.gz -o /tmp/hugo.tar.gz
+          echo "c3367adda12042c316a01adcb5da05ad2bc1780bc8d0edb75ee825123e66146d  /tmp/hugo.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/hugo.tar.gz -C /tmp hugo
+          /tmp/hugo --minify
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v5

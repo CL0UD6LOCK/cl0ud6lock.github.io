@@ -1,0 +1,39 @@
+baseURL = "https://cl0ud6lock.github.io/"
+title = "CL0UD6LOCK"
+theme = "PaperMod"
+defaultContentLanguage = "zh"
+enableRobotsTXT = true
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+[params]
+description = "用 Go 写后端，用 C++ 练算法。"
+ShowCodeCopyButtons = true
+ShowPostNavLinks = true
+DateFormat = "2006 年 1 月 2 日"
+mainSections = ["posts"]
+
+[params.homeInfoParams]
+Title = "写点代码，留点笔记。"
+Content = "我是 CL0UD6LOCK。这里记录 Go 后端、C++ 算法，还有折腾这个小站的过程。"
+
+[[params.socialIcons]]
+name = "github"
+url = "https://github.com/CL0UD6LOCK"
+[[params.socialIcons]]
+name = "rss"
+url = "/index.xml"
+
+[[menus.main]]
+name = "归档"
+url = "/archives/"
+weight = 1
+[[menus.main]]
+name = "标签"
+url = "/tags/"
+weight = 2
+[[menus.main]]
+name = "搜索"
+url = "/search/"
+weight = 3
