@@ -8,7 +8,7 @@
     />
     <meta name="relay" content="mqtt" />
     <meta name="theme-color" content="#11234b" />
-    <title>奶鼠飞车 · MILK RUN — 蜜橘海岸</title>
+    <title>奶鼠飞车 · MILK RUN — 月光公路</title>
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>"
@@ -20,7 +20,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="game.css?v=coast2" />
+    <link rel="stylesheet" href="game.css?v=night4" />
     <script>
       window.addEventListener('error', (e) => {
         if (!document.body.classList.contains('loaded'))
@@ -28,7 +28,7 @@
             '加载失败，请检查 WebGL 并刷新'
       })
     </script>
-    <script defer src="game.js?v=coast2"></script>
+    <script defer src="game.js?v=night4"></script>
   </head>
   <body>
     <div id="shade"></div>
@@ -60,9 +60,10 @@
       <button id="start" disabled>正在装配赛车…</button>
     </main>
     <footer>
-      <span class="flag"></span> 蜜橘海岸 <small id="length"></small>
+      <span class="flag"></span> 月光公路 <small id="length"></small>
     </footer>
     <div id="hud" hidden>
+      <button id="track" data-act="map">赛道 · 月光公路　M</button>
       <div id="identity"></div>
       <div id="raceInfo"></div>
       <div id="tags"></div>
@@ -97,7 +98,7 @@
     <dialog id="guide">
       <button id="close" aria-label="关闭">×</button>
       <h2><span class="flag"></span> 车手手册</h2>
-      <p>进入同一片海岸，自由驾驶。点右上角链接按钮，把游戏发给朋友。</p>
+      <p>进入月光公路，自由驾驶。点右上角链接按钮，把游戏发给朋友。</p>
       <dl>
         <dt>W S / ↑ ↓</dt>
         <dd>油门、刹车，停稳后继续刹车可倒车</dd>
@@ -109,6 +110,10 @@
         <dd>按住向后看，松开恢复追车视角</dd>
         <dt>F</dt>
         <dd>使用闪电箱里的道具。汽水加速、泡泡盾、追踪橘、糖浆陷阱</dd>
+        <dt>M</dt>
+        <dd>
+          选择下场赛道，参赛车手跟随发起人。彩虹之路在跳台自动起飞，长跳展开滑翔翼，左右调整落点。
+        </dd>
         <dt>G → E</dt>
         <dd>从起点参加公开赛，集结时可自由驾驶，发车前自动归位</dd>
         <dt>Q / Y / N</dt>
@@ -116,6 +121,11 @@
         <dt>R / Esc</dt>
         <dd>复位赛车 / 取消邀请或退出比赛</dd>
       </dl>
+      <p>
+        <a href="./CREDITS.txt" target="_blank" style="color: #81efff"
+          >模型与地图署名</a
+        >
+      </p>
       <p id="relay"></p>
     </dialog>
     <dialog id="results"></dialog>

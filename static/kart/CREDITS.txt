@@ -1,0 +1,17 @@
+Mario Kart 8 Deluxe - Wii Moonview Highway
+Dola (https://sketchfab.com/HY2245)
+https://sketchfab.com/3d-models/mario-kart-8-deluxe-wii-moonview-highway-ccdcee6b824c44ab8f90e7ed1090ad71
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Adapted from the supplied GLB. Optimized geometry and textures, with custom lighting and driving setup.
+
+Mario Kart 8 Deluxe - Wii Rainbow road
+Dola (https://sketchfab.com/HY2245)
+https://sketchfab.com/3d-models/mario-kart-8-deluxe-wii-rainbow-road-9c962e20c97f4e66bff3c7e47c040ebe
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Adapted from the supplied GLB. Optimized geometry and textures, with custom lighting and driving setup.
+
+Kart De Mario
+danigamer495channel (https://sketchfab.com/danigamer495channel)
+https://sketchfab.com/3d-models/kart-de-mario-ef0cc88f30974b98a1ccb636e6e6a962
+CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Adapted from the supplied GLB. Optimized geometry and textures, with custom lighting and driving setup.
