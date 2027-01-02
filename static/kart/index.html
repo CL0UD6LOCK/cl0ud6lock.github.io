@@ -20,7 +20,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="game.css?v=coast2" />
     <script>
       window.addEventListener('error', (e) => {
         if (!document.body.classList.contains('loaded'))
@@ -28,7 +28,7 @@
             '加载失败，请检查 WebGL 并刷新'
       })
     </script>
-    <script defer src="game.js"></script>
+    <script defer src="game.js?v=coast2"></script>
   </head>
   <body>
     <div id="shade"></div>
@@ -85,10 +85,12 @@
           ><button data-key="ArrowUp">油门</button></span
         >
       </div>
+      <div id="charge" hidden></div>
       <div id="tools">
         <button data-act="reset">复位 R</button
         ><button data-act="quick">起点 G</button
-        ><button data-act="back">退出 ESC</button>
+        ><button data-act="back">退出 ESC</button
+        ><button data-key="KeyC" id="rear">后视 C</button>
       </div>
     </div>
     <div id="toast" hidden></div>
@@ -103,10 +105,12 @@
         <dd>转向，轻点微调方向</dd>
         <dt>空格 / Shift</dt>
         <dd>转弯时按住漂移，反打修正弧线，蓝火或金火时松开冲刺</dd>
+        <dt>C</dt>
+        <dd>按住向后看，松开恢复追车视角</dd>
         <dt>F</dt>
         <dd>使用闪电箱里的道具。汽水加速、泡泡盾、追踪橘、糖浆陷阱</dd>
         <dt>G → E</dt>
-        <dd>回到起点，创建或加入两圈公开赛。独自出发可计时</dd>
+        <dd>从起点参加公开赛，集结时可自由驾驶，发车前自动归位</dd>
         <dt>Q / Y / N</dt>
         <dd>靠近车手邀请单挑，接受或拒绝</dd>
         <dt>R / Esc</dt>
