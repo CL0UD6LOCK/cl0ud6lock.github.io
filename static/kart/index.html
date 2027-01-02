@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="relay" content="mqtt" />
+    <meta name="theme-color" content="#11234b" />
+    <title>奶鼠飞车 · MILK RUN — 蜜橘海岸</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>"
+    />
+    <link
+      rel="preload"
+      href="title.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="game.css" />
+    <script>
+      window.addEventListener('error', (e) => {
+        if (!document.body.classList.contains('loaded'))
+          document.querySelector('#start').textContent =
+            '加载失败，请检查 WebGL 并刷新'
+      })
+    </script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <div id="shade"></div>
+    <nav>
+      <button id="share" aria-label="复制游戏链接" title="复制游戏链接">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M9 15l6-6m-4-2 2-2a4.4 4.4 0 1 1 6 6l-2 2m-4 4-2 2a4.4 4.4 0 1 1-6-6l2-2"
+          />
+        </svg>
+      </button>
+      <button id="sound" title="音效" aria-label="音效">
+        <svg viewBox="0 0 24 24">
+          <path d="M11 4 5 9H2v6h3l6 5z" fill="white" />
+          <path class="wave" d="M15 8q4 4 0 8m3-11q7 7 0 14" />
+          <path class="mute" d="m16 10 5 5m-5 0 5-5" />
+        </svg>
+      </button>
+      <button id="full" title="全屏" aria-label="全屏">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" />
+        </svg>
+      </button>
+      <button id="help" title="操作说明" aria-label="操作说明">?</button>
+    </nav>
+    <main id="garage">
+      <div id="logo"><i>MILK</i><i>RUN</i><strong>奶鼠飞车</strong></div>
+      <section id="picker" aria-label="车身配色"></section>
+      <button id="start" disabled>正在装配赛车…</button>
+    </main>
+    <footer>
+      <span class="flag"></span> 蜜橘海岸 <small id="length"></small>
+    </footer>
+    <div id="hud" hidden>
+      <div id="identity"></div>
+      <div id="raceInfo"></div>
+      <div id="tags"></div>
+      <div id="meter">
+        <div><b id="speed">0</b> KM/H</div>
+        <span id="speedline"></span><label id="power"></label>
+      </div>
+      <canvas id="map" width="360" height="390"></canvas>
+      <button id="item" data-act="use"></button>
+      <div id="prompts"></div>
+      <div id="countdown"></div>
+      <div id="touch">
+        <span
+          ><button data-key="ArrowLeft">‹</button
+          ><button data-key="ArrowRight">›</button></span
+        >
+        <span
+          ><button data-key="Space">漂移</button
+          ><button data-key="ArrowDown">刹车</button
+          ><button data-key="ArrowUp">油门</button></span
+        >
+      </div>
+      <div id="tools">
+        <button data-act="reset">复位 R</button
+        ><button data-act="quick">起点 G</button
+        ><button data-act="back">退出 ESC</button>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+    <dialog id="guide">
+      <button id="close" aria-label="关闭">×</button>
+      <h2><span class="flag"></span> 车手手册</h2>
+      <p>进入同一片海岸，自由驾驶。点右上角链接按钮，把游戏发给朋友。</p>
+      <dl>
+        <dt>W S / ↑ ↓</dt>
+        <dd>油门、刹车，停稳后继续刹车可倒车</dd>
+        <dt>A D / ← →</dt>
+        <dd>转向，轻点微调方向</dd>
+        <dt>空格 / Shift</dt>
+        <dd>转弯时按住漂移，反打修正弧线，蓝火或金火时松开冲刺</dd>
+        <dt>F</dt>
+        <dd>使用闪电箱里的道具。汽水加速、泡泡盾、追踪橘、糖浆陷阱</dd>
+        <dt>G → E</dt>
+        <dd>回到起点，创建或加入两圈公开赛。独自出发可计时</dd>
+        <dt>Q / Y / N</dt>
+        <dd>靠近车手邀请单挑，接受或拒绝</dd>
+        <dt>R / Esc</dt>
+        <dd>复位赛车 / 取消邀请或退出比赛</dd>
+      </dl>
+      <p id="relay"></p>
+    </dialog>
+    <dialog id="results"></dialog>
+  </body>
+</html>
